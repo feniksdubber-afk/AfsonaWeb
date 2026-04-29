@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "Foydalanuvchi ma'lumotlari",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "watchHistory": { "type": "array", "items": { "type": "string" } },
+        "watchlist": { "type": "array", "items": { "type": "string" } },
+        "favoriteGenres": { "type": "array", "items": { "type": "string" } },
+        "lastWatchedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "review": {
+      "title": "Review",
+      "description": "Kino uchun sharh va baho",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["movieId", "userId", "rating", "comment", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "Foydalanuvchi profili"
+    },
+    "/movies/{movieId}/reviews/{reviewId}": {
+      "schema": "review",
+      "description": "Kinoga tegishli sharhlar"
+    }
+  }
+}
